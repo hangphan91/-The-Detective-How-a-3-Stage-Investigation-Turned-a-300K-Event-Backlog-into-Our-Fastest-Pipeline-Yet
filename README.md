@@ -32,7 +32,7 @@ Iteration 2:
 Database I/O Optimization. Shifting perspective, I looked closely at how the application interacted with the database. We were fetching 100 events in a single query, but updating their status one by one in tight sequential loops.
 
 The Fix: I rewritten the data access layer to utilize bulk queries and batch database updates.
-The Result: Execution time dropped from 20 seconds to 9 seconds per 100 events. A 50% speedup felt good, but 9 seconds for 100 events in a high-throughput system was still far too slow.
+The Result: Execution time dropped from 20 seconds to 9 seconds per 100 events. A > 50% speedup felt good, but 9 seconds for 100 events in a high-throughput system was still far too slow.
 
 Iteration 3:
 Eliminating Synchronous Network Blockers. I added high-granularity invasive logging to measure execution down to the millisecond. That’s when the real culprit revealed itself: publishing each Kafka event took roughly 100ms synchronously. For 100 retried events, network I/O wait times alone were consuming 10 seconds of processing time!
